@@ -1,0 +1,32 @@
+[
+  {
+    "module": "github.com/gofrs/flock",
+    "version": "v0.12.1",
+    "notice": "third_party/gofrs-flock-LICENSE",
+    "sha256": "0e46d33e7c6b9d1f58a6b547ec0a0f6341648ac6686f2e775ea5901977e1beaa"
+  },
+  {
+    "module": "github.com/gorilla/websocket",
+    "version": "v1.5.3",
+    "notice": "third_party/gorilla-websocket-LICENSE",
+    "sha256": "2be1b548b0387ca8948e1bb9434e709126904d15f622cc2d0d8e7f186e4d122d"
+  },
+  {
+    "module": "golang.org/x/crypto",
+    "version": "v0.58.0",
+    "notice": "third_party/golang-x-crypto-LICENSE",
+    "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  {
+    "module": "golang.org/x/net",
+    "version": "v0.61.0",
+    "notice": "third_party/golang-x-net-LICENSE",
+    "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  {
+    "module": "golang.org/x/sys",
+    "version": "v0.49.0",
+    "notice": "third_party/golang-x-sys-LICENSE",
+    "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  }
+]

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>WebSocket catalog</title>
+<style>body{font:20px system-ui;margin:45px}input,button{font:inherit;padding:10px}pre{background:#eef3f7;padding:20px;white-space:pre-wrap}</style>
+<h1>WebSocket catalog</h1><p>Read-only controlled fixture. Search results arrive over WebSocket.</p>
+<label for="query">Search products</label><input id="query"><button id="search" disabled>Search</button>
+<button id="worker">Connect worker</button><button id="close">Close connection</button><p id="status">Connecting</p><pre id="result" aria-live="polite">No result.</pre>
+<script>
+const socket=new WebSocket(location.origin.replace('http','ws')+'/live?token=fixture-private-url');
+socket.onopen=()=>{document.querySelector('#search').disabled=false;document.querySelector('#status').textContent='Connected'};
+socket.onmessage=({data})=>{if(typeof data!=='string')return;try{const value=JSON.parse(data);if(value.result)document.querySelector('#result').textContent=JSON.stringify(value.result,null,2)}catch{}};
+document.querySelector('#search').onclick=()=>socket.send(JSON.stringify({query:document.querySelector('#query').value,token:'fixture-private-command'}));
+const worker=new Worker('/worker.js');
+document.querySelector('#worker').onclick=()=>worker.postMessage('connect');
+document.querySelector('#close').onclick=()=>{socket.close();worker.postMessage('close');document.querySelector('#search').disabled=true};
+</script>

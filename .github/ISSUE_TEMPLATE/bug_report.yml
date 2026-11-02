@@ -1,0 +1,33 @@
+name: Bug report
+description: Report an unexpected Toolify behavior with a reproducible example.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Use generated data. Do not attach tokens, private traces, profiles or account credentials. For sensitive vulnerabilities, follow SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Commit and environment
+      description: Include Toolify commit, OS/architecture and relevant Cua/runtime version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Give a minimal owned test case, relevant configuration and commands with secrets removed.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include outcome, job state and whether the action may already have happened.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and verification
+      description: Include relevant errors and test results; distinguish observed facts from assumptions.

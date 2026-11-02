@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security reporting guidance
+    url: https://github.com/HaniLabs/Toolify-sanitized-review/blob/main/SECURITY.md
+    about: Read this before sharing a potentially sensitive vulnerability report.

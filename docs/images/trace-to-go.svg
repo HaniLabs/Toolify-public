@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">A controlled catalog action becomes an agent-authored Go workflow</title>
+  <desc id="desc">A user searches a synthetic catalog for blue. A trace shows the typing and click actions and an observed catalog request. An agent uses the evidence to author Go that calls an owner-configured broker operation. Toolify validates the workflow against fresh observations.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#172238" flood-opacity=".09"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7889a4"/></marker>
+  </defs>
+  <rect width="1200" height="570" rx="24" fill="#f3f6fb"/>
+  <text x="48" y="52" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#4d67ba">CONTROLLED CATALOG FIXTURE</text>
+  <text x="48" y="90" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#17243b">From an observed action to a reusable workflow</text>
+  <text x="48" y="116" font-family="Arial, sans-serif" font-size="15" fill="#617089">Synthetic example • the agent authors the Go source</text>
+  <g filter="url(#shadow)">
+    <rect x="42" y="151" width="336" height="290" rx="16" fill="#ffffff"/>
+    <rect x="432" y="151" width="336" height="290" rx="16" fill="#ffffff"/>
+    <rect x="822" y="151" width="336" height="290" rx="16" fill="#17243b"/>
+  </g>
+  <path d="M387 297 H420" stroke="#7889a4" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M777 297 H810" stroke="#7889a4" stroke-width="3" marker-end="url(#arrow)"/>
+  <g font-family="Arial, sans-serif">
+    <text x="65" y="186" font-size="13" font-weight="700" fill="#52678a">01  INTERACT</text>
+    <text x="65" y="216" font-size="19" font-weight="700" fill="#17243b">Search the fixture</text>
+    <rect x="65" y="233" width="290" height="184" rx="10" fill="#f6f8fc" stroke="#d9e1ed"/>
+    <text x="82" y="262" font-size="14" font-weight="700" fill="#273854">Catalog lookup</text>
+    <text x="82" y="287" font-size="12" fill="#667791">Search products</text>
+    <rect x="82" y="298" width="169" height="32" rx="6" fill="#fff" stroke="#cbd6e6"/>
+    <text x="94" y="319" font-size="14" fill="#273854">blue</text>
+    <rect x="258" y="298" width="79" height="32" rx="6" fill="#4d67ba"/>
+    <text x="275" y="319" font-size="13" font-weight="700" fill="#fff">Search</text>
+    <text x="82" y="360" font-size="13" fill="#40516b">Blue notebook</text><text x="309" y="360" text-anchor="end" font-size="13" fill="#40516b">7</text>
+    <text x="82" y="386" font-size="13" fill="#40516b">Blue pen</text><text x="309" y="386" text-anchor="end" font-size="13" fill="#40516b">19</text>
+    <text x="455" y="186" font-size="13" font-weight="700" fill="#52678a">02  CAPTURE</text>
+    <text x="455" y="216" font-size="19" font-weight="700" fill="#17243b">Inspect the trace</text>
+    <rect x="455" y="233" width="290" height="184" rx="10" fill="#f6f8fc" stroke="#d9e1ed"/>
+    <circle cx="474" cy="259" r="4" fill="#5e7acc"/><text x="488" y="263" font-size="13" fill="#273854">Type “blue”</text>
+    <circle cx="474" cy="291" r="4" fill="#5e7acc"/><text x="488" y="295" font-size="13" fill="#273854">Click Search</text>
+    <circle cx="474" cy="323" r="4" fill="#5e7acc"/><text x="488" y="327" font-size="13" fill="#273854">Observe request + result</text>
+    <rect x="472" y="346" width="256" height="49" rx="6" fill="#eaf0fb"/>
+    <text x="483" y="366" font-family="Menlo, Consolas, monospace" font-size="11" fill="#344b79">GET /api/catalog?q=blue</text>
+    <text x="483" y="385" font-size="11" fill="#647594">Condensed synthetic trace</text>
+    <text x="845" y="186" font-size="13" font-weight="700" fill="#9fb3ee">03  AUTHOR + VALIDATE</text>
+    <text x="845" y="216" font-size="19" font-weight="700" fill="#ffffff">Agent-authored Go</text>
+    <rect x="845" y="233" width="290" height="184" rx="10" fill="#101b2e"/>
+    <text x="860" y="261" font-family="Menlo, Consolas, monospace" font-size="12" fill="#b7c8f8">payload, _ := json.Marshal(</text>
+    <text x="860" y="284" font-family="Menlo, Consolas, monospace" font-size="12" fill="#e0e8f8">  map[string]any{</text>
+    <text x="860" y="307" font-family="Menlo, Consolas, monospace" font-size="12" fill="#e0e8f8">    "operation": "catalog.lookup",</text>
+    <text x="860" y="330" font-family="Menlo, Consolas, monospace" font-size="12" fill="#e0e8f8">    "query": map[string]string{</text>
+    <text x="860" y="353" font-family="Menlo, Consolas, monospace" font-size="12" fill="#e0e8f8">      "q": input.Query,</text>
+    <text x="860" y="376" font-family="Menlo, Consolas, monospace" font-size="12" fill="#e0e8f8">    },</text>
+    <text x="860" y="399" font-family="Menlo, Consolas, monospace" font-size="12" fill="#b7c8f8">  })</text>
+    <rect x="42" y="473" width="1116" height="58" rx="12" fill="#e3eaf8"/>
+    <text x="65" y="498" font-size="14" font-weight="700" fill="#263b65">Fresh validation before reuse</text>
+    <text x="65" y="519" font-size="13" fill="#566b8b">Toolify compares the authored workflow against fresh browser observations. The trace does not automatically generate Go.</text>
+  </g>
+</svg>

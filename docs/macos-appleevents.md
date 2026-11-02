@@ -1,0 +1,55 @@
+# macOS Apple Event application-API transport
+
+The `internal/appleevents` package implements a local, declared Apple Event transport. The controlled AppKit fixture exposes a read-only `WFLW/look` catalog operation. Public immutable policy, protected discovery/validation, scoped native grants and saved jobs/schedules now integrate the supervised route; see **macos-appleevent-workflows.md**. Transport and product claims remain limited to the measured macOS fixture and explicitly documented bounds.
+
+## Measured state
+
+On 2026-10-22 the fixture was launched through Cua and bound to its exact bundle/window and kernel process birth identity. The real read-only permission check returned `-1744` (`errAEEventWouldRequireUserConsent`), without dispatching an application operation. The probe closed its Cua session cleanly. The initial explicit setup request returned after its caller deadline, with no application operation sent and verified Cua cleanup. A fresh non-prompting check then returned permission status 0, and a subsequent real API lookup returned the expected JSON. Cua Accessibility/Screen Recording grants do not establish this permission. Consent must be rechecked from the eventual service executable; a grant to the verifier is not assumed to transfer.
+
+Unit/race checks exercise declaration/input bounds, canceled requests, reply provenance, oversized/malformed/scalar JSON, preservation of large JSON integers, and transport/application errors. A real host test rejects an incorrect kernel birth identity before permission checking or dispatch. Unsupported builds refuse the transport. The initial real verifier passed 11 checks: actual API/Cua discovery agreement, three changed-input saved-Go comparisons, unchanged visible UI after API calls, a held-out saved-Go lookup, real oversized/unhandled reply refusal, wrong process/bundle refusal, pre-dispatch cancellation, protected payloads and cross-account artifact refusal. Source-process attribution under every race remains unverified. The expanded verifier now includes real delayed-reply timeout, in-flight cancellation, recovery and worker-lifetime tests described below.
+
+## Implemented boundary
+
+- The caller supplies a trusted Cua-derived PID, current-user kernel birth identity and bundle ID. The native adapter checks these before resolving the app instance, after permission checking, and after a reply. It addresses that instance with its canonical Process Serial Number (PSN), rather than a reusable bare PID. This public API is deprecated; compatibility beyond the measured host needs validation.
+- A method declares one four-byte event class/ID, one UTF-8 direct-object string, input and reply byte limits, and an explicit owner assurance that business effects are read-only. Wildcards are refused. The assurance is not a semantic guarantee for arbitrary applications.
+- The adapter does not launch the target application, embed a script interpreter, synthesize UI controls or expose remote Apple Events. Its supervised route launches only a disposable copy of the trusted local executable. Cua owns the fixture's UI operations. The owner must not declare a script-evaluation or mutating app method as read-only; the transport cannot establish arbitrary method semantics.
+- Runtime calls first perform a non-prompting permission check. A separate `RequestPermission` entry point is only for explicit foreground owner setup. Normal execution never calls it. The send uses `kAENeverInteract` and `kAEDontReconnect`; permission state can change between checking and dispatch, and OS permission behavior is not overridden.
+- Each native call attempts dispatch at most once. The supervised protocol adds a separate no-dispatch permission preflight, then authorizes one operation. The receipt distinguishes a permission check from an unattempted check, send attempt from verified reply, and transport error from application error. A failed or canceled call preserves the attempt flag and never retries. If a worker is interrupted after dispatch authorization but before returning a receipt, `dispatch_uncertain` is true; `dispatch_attempted:false` in that case is not proof that nothing was sent. Transport stage, source descriptor type/size and worker PID/closure are retained without raw input or reply text in errors.
+- The requested reply timeout is 300 ticks. Cancellation sets a native atomic flag checked before dispatch, then joins the native call. It does not undo an operation, prove target-side quiescence, or forcibly interrupt an OS permission call. A consent prompt may wait indefinitely; the revised setup command closes its Cua session before prompting.
+- The direct reply must be a bounded UTF-8/Unicode text descriptor containing one JSON object or array. Its encoded size is checked before UTF-8 coercion and afterward. This bounds accepted/copied payloads; Apple Event Manager allocation of the received envelope is not a hard memory sandbox. No application-level output is accepted after cancellation, error, lost process binding or absent dispatch provenance.
+
+The controlled fixture's `catalog.sdef` declares the API. Its Cua-driven Lookup button emits an OSLog candidate describing the same operation, and its event handler returns a JSON search result without changing the UI, preferences, files or catalog. This deliberate instrumentation is not automatic discovery of arbitrary app APIs. Fresh Cua outcomes and an agent-adapted Go workflow now match for blue, red and missing-product; a held-out notebook lookup also matches. Source adaptation reused the existing native broker client pattern and the measured Apple Event reply contract, rather than compiling a trace into source.
+
+
+## Real fault tests and bounded native worker
+
+The first suspended-process fault probe demonstrated that `AEDeterminePermissionToAutomateTarget` itself can block with no caller-controlled deadline. A process stack sample located that wait; resuming only the controlled fixture let the verifier finish and close Cua. The retained failed probe is `outputs/macos-appleevent-preflight-wait.json`. An in-process context cannot safely interrupt that API, so product execution must use `Supervisor.Call`, not the low-level `Call` function.
+
+`Supervisor.Call` starts the same trusted executable in the internal `appleevent-worker` mode, with a minimal environment and private stdin/stdout pipes. A host ownership callback runs before any request is written. The worker checks permission without prompting and waits for a separate parent authorization byte before sending. Parent cancellation kills and reaps the worker; closing the parent pipe terminates the worker even if it is waiting inside the OS. The supervisor has a 15-second ceiling and the worker has its own 20-second lifetime timer. Input and protocol output are bounded. The worker executes no child commands, has no consent-request mode and is not exposed as an API/MCP operation. Public Apple Event workflows route through it; the low-level in-process call remains an internal transport/diagnostic primitive.
+
+The expanded internal verifier has 20 real checks. It uses agent-authored saved Go through the supervised native broker for three changed inputs and a held-out lookup. A seven-second controlled handler verifies the requested five-second native reply timeout and drained low-level cancellation. Separate supervised tests verify a real reply, cancellation during blocked permission preflight, conservative uncertainty after dispatch authorization, and subsequent app responsiveness. Killing a private probe parent also caused its worker to terminate while permission checking was blocked. These tests preserve the shared Cua daemon and target app; all verifier Cua sessions close cleanly.
+
+Cancellation never undoes or proves quiescence of the target's handler. A health query sent immediately after interrupting the worker can also time out behind that handler. The verifier waits beyond the controlled handler's delay, then sends a different health query once. No application operation is automatically retried. Hard envelope-memory limits, arbitrary apps, other macOS versions and every crash/interleaving remain unverified.
+
+An earlier unhandled-event test exposed lazy Cocoa scripting initialization replacing the fixture's direct handler. The fixture now initializes `NSScriptSuiteRegistry` before registering that handler, and the verifier requires a valid lookup to work after an unknown event. This repair is fixture-specific; the adapter still refuses non-text replies.
+
+Full repository race tests, vet, the no-cgo refusal test and Linux arm64/Windows amd64 cross-builds passed. A real call through the main executable's internal worker entry point also returned the expected result and exited cleanly (`outputs/macos-appleevent-cli-worker.json`). The existing browser/Go broker regression passed three fresh validation cases and routine execution (`outputs/macos-appleevent-browser-regression.json`). These cross-builds establish compilation and refusal behavior, not Apple Event support on other platforms.
+
+## Transport reproduction
+
+```sh
+work/venv/bin/python scripts/setup_macos_fixture.py --appleevents
+GOMODCACHE="$PWD/work/go-mod-cache" work/tools/go/bin/go build -o work/verify-appleevents ./scripts/verify_appleevents
+work/verify-appleevents                       # check only; no consent prompt or application operation
+work/verify-appleevents --request-permission  # explicit local owner setup; no application operation
+work/verify-appleevents --call                # controlled read-only lookup after authorization
+work/verify-appleevents --verify-workflow     # fresh Cua outcomes and sandboxed saved Go comparisons
+GOMODCACHE="$PWD/work/go-mod-cache" work/tools/go/bin/go test -race ./internal/appleevents
+CGO_ENABLED=0 GOMODCACHE="$PWD/work/go-mod-cache" work/tools/go/bin/go test ./internal/appleevents
+```
+
+Do not run another setup/request while an earlier one remains live. Inspect its exact process/session handle. The first request used an earlier verifier that retained its Cua lease during the wait; that process is now terminal and its recorded closure was verified. The revised verifier releases Cua before requesting consent. Do not remove a pending fence, kill the shared daemon, or claim cleanup based only on an expired observation deadline.
+
+Public setup, policy, permissions, validation and jobs are documented in macos-appleevent-workflows.md. Internal reports remain `outputs/macos-appleevent-checks.json` and `outputs/macos-appleevent-probe.json`; the first setup request is retained separately in `outputs/macos-appleevent-permission-request.json`.
+
+Primary references: [Apple permission-check API](https://developer.apple.com/documentation/coreservices/3025784-aedeterminepermissiontoautomatet), the host SDK's `AppleEvents.h`, `AEMach.h`, `AEDataModel.h` and `Processes.h`, and [Apple's process serial-number definition](https://developer.apple.com/library/archive/documentation/mac/pdf/Processes/Processes_GL.pdf).

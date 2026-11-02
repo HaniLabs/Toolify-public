@@ -1,0 +1,7 @@
+# Agent assignment: CNN's latest five stories
+
+Use a Toolify-owned browser and account to discover CNN Search's **Stories** filter with **Newest** selected and an empty search. Return the first five results in CNN's displayed order, each with its headline and URL. Include a last-modified timestamp only when the source provides one; call the ordering CNN's Newest search order, not verified publication-time order. CNN's Stories results can include CNN Underscored; do not silently exclude them.
+
+Inspect fresh browser and network evidence. Determine which requests and parameters actually produce the results; distinguish observed behavior from inference, avoid reusing tracking identifiers or credentials, and use only explicitly authorized read-only operations. Author a small ordinary Go program using Toolify's fixed, bounded HTTP broker rather than a browser or model on routine runs. Submit the source and cite its discovery evidence; build it as an immutable workflow version.
+
+Validate against independent, fresh protected browser observations, checking all five headline/URL pairs and their order. Record source and snapshot completeness and any changes between observations. Do not replace browser validation with an assertion that the API agrees with itself, lower safety gates, claim validation from this prompt, or promote an unvalidated version. If the existing capture or validation interface cannot establish the result, report the exact missing capability and preserve the evidence.

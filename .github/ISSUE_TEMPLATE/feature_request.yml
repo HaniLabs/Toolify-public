@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a bounded capability with acceptance criteria.
+labels: [feature-request]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and current behavior
+      description: Explain the user task, current limitation and existing related feature requests.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and boundaries
+      description: Identify supported platforms/apps, permissions, non-goals and dependencies.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and validation
+      description: Describe independently verifiable outcomes, failure cases and required real-world access.
+    validations:
+      required: true

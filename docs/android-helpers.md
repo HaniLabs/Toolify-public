@@ -1,0 +1,27 @@
+# Selected Android helper-process logs
+
+An owner can add `android_logcat_helpers: ["worker"]` to an immutable owned-emulator environment with `android_logcat_stream: true`. The collector observes the exact main process and `PACKAGE:worker`; up to seven unique private suffixes are accepted. This is an extension of the logcat collector, with Cua retaining interaction and emulator ownership.
+
+Android's [service process declaration](https://developer.android.com/guide/topics/manifest/service-element#proc) uses a leading colon for a private process. The collector selects these names explicitly. It does not discover arbitrary descendants or claim OS parentage: Android services can be created through the platform's process machinery. The [application sandbox](https://source.android.com/docs/security/app-sandbox) uses UIDs, so helper mode requires a user-0 application UID uniquely assigned to the configured package in the sampled installed-package inventory. System/shared UIDs, isolated-process UIDs, other users, arbitrary global process names, USB and remote devices remain unsupported.
+
+For each selected name the collector checks the owned boot, single exact `pidof` result, process start ticks, exact NUL-delimited cmdline, and all four `/proc/PID/status` UID fields. It brackets these process observations with start-tick samples to reject reuse during sampling. Package UID ownership is checked on each polling cycle and again before attachment; a changed UID or boot fails the collector. Missing, ambiguous or mismatched processes suspend their stream. A disappearing process is unbound; a newly observed epoch may attach again.
+
+There are at most eight simultaneous readers and sixteen attachments **across the whole capture**. All readers share the existing 128-frame helper queue, 256-frame host queue, 5,000-event log admission budget and 8 MiB protected-text budget. Process-name/UID/role fields extend the evidence metadata, while message and tag text remain encrypted and require the artifact grant. Source timestamps and timing-only action links retain the existing uncertainty limits. Lifecycle drains join all selected readers before emulator cleanup; cancellation while a reader is being created still registers it for cleanup.
+
+This is sampled process attribution. Polling takes one second plus serial ADB observation latency across the selected processes. Startup, restart and identity-change gaps remain; PID reuse between samples, device-buffer loss and clock changes are not measured per log line. Same app identity is not proof that one process caused another's action. Shared-service messages and decoded IPC payloads are outside this collector. Omitting the helper list preserves the previous main-only mode, including existing system-app captures; that mode does not assert a unique application UID.
+
+## Controlled verification
+
+```sh
+work/android/venv/bin/python scripts/build_android_helper_fixture.py
+GOMODCACHE="$PWD/work/go-mod-cache" work/tools/go/bin/go build -o work/workflow-android-helpers ./cmd/workflow
+work/android/venv/bin/python scripts/verify_android_helpers.py
+```
+
+The local fixture contains an activity and a private `:worker` Messenger service with no network permissions. Cua connects the worker, submits a controlled operation, observes its UI result, restarts only the fixture worker through a fixture UI control, then observes fresh output from the new process epoch. The verifier separately boots a main-only environment with the same app and checks that worker messages are excluded even while its UI operation succeeds. It verifies protected artifact hashes and grants, completed capture/Bench export and fresh browser/Go regression. Reports are saved under `outputs/android-helper-*`; private journals remain under `work/` and only verifier-owned AVD copies are removed after verified cleanup.
+
+The first build exposed a pinned D8/JDK interaction with unnamed synthetic constructor parameters in anonymous classes. The fixture builder now supplies `javac -parameters`. The first live attempt failed at collector startup because the installed-package parser incorrectly required a dot in every inventory entry, excluding Android's built-in `android` package. The corrected inventory parser accepts that entry while selected target packages retain their original stricter syntax. The failed run is retained separately and is not counted as passing verification.
+
+The final controlled run passed all ten checks with zero UI snapshot retries. It observed main PID 3336 and worker PID 3729, then worker PID 5052 after the fixture restart, under the same app UID. Capture coverage contained 60 events and two `unparsed_or_prebinding_line` exclusions; no helper/host queue drops, forced stream stops or missing final coverage were reported. The separate main-only capture excluded worker logs while observing its successful UI result. Both Android captures and the browser regression captures completed, and their test AVD copies were removed.
+
+All 59 Android Python tests passed after the live run. The full Go race suite and `go vet ./...` also passed. Contract checks include shared-UID rejection, exact cmdline/all-UID-field matching, PID reuse during sampling, boot/UID change refusal, cancellation during reader creation, unselected-frame rejection, shared byte budgeting and the pre-existing drain/queue/coverage tests. These results establish the controlled local scope above; the broad project brief remains incomplete.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dictionary title="Workflow controlled catalog">
+  <suite name="Workflow catalog" code="WFLW" description="Controlled read-only catalog fixture.">
+    <command name="lookup" code="WFLWlook" description="Return JSON for a catalog search without changing application state.">
+      <direct-parameter type="text" description="Search query"/>
+      <result type="text" description="JSON containing query, items and total_stock"/>
+    </command>
+  </suite>
+</dictionary>

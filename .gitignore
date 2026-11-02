@@ -1,0 +1,12 @@
+/work/
+/outputs/
+/.state/
+*.test
+__pycache__/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pyc
+.coverage
+/coverage.out
